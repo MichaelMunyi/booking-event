@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookEasy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f7;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        form {
+            background: white;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #new-venue-fields {
+            display: none;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .form-group {
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>BookEasy</h1>
+    <h2>Book Your Reservation</h2>
+
+    <form method="POST" action="{% url 'book_event' %}">
+        {% csrf_token %}
+
+        <label>Event Type:</label>
+        <input type="text" name="event_type" required>
+
+        <!-- ✅ Venue Section (This is the CRITICAL FIX) -->
+        <label>Select Venue:</label>
+        <select name="venue" id="venue">
+            <option value="">-- Select Venue --</option>
+            {% for v in venues %}
+                <!-- THE FIX IS HERE: The value is the venue's ID, not its name -->
+                <option value="{{ v.id }}">{{ v.name }}</option>
+            {% endfor %}
+        </select>
+
+        <p>Or add a new venue:</p>
+        <button type="button" id="toggle-new-venue">+ Add New Venue</button>
+
+        <div id="new-venue-fields">
+            <div class="form-group">
+                <label>New Venue Name:</label>
+                <input type="text" name="new_venue_name">
+            </div>
+            <div class="form-group">
+                <label>Location:</label>
+                <input type="text" name="new_venue_location">
+            </div>
+            <div class="form-group">
+                <label>Capacity:</label>
+                <input type="number" name="new_venue_capacity" min="0">
+            </div>
+        </div>
+
+        <!-- ✅ Tent and Decoration -->
+        <label>Tent:</label>
+        <input type="text" name="tent">
+
+        <label>Decoration:</label>
+        <input type="text" name="decoration">
+
+        <label>Event Date:</label>
+        <input type="date" name="event_date" required>
+
+        <label>Customer Name:</label>
+        <input type="text" name="customer_name" required>
+
+        <label>Customer Email:</label>
+        <input type="email" name="customer_email" required>
+
+        <label>Customer Phone:</label>
+        <input type="text" name="customer_phone" required>
+
+        <label>Number of Guests:</label>
+        <input type="number" name="number_of_guests" required>
+
+        <button type="submit">Book Now</button>
+    </form>
+
+    <footer>
+        <p>© 2025 BookEasy. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // ✅ Toggle for New Venue Fields
+        document.getElementById('toggle-new-venue').addEventListener('click', function() {
+            const newVenueFields = document.getElementById('new-venue-fields');
+            if (newVenueFields.style.display === 'none' || newVenueFields.style.display === '') {
+                newVenueFields.style.display = 'block';
+            } else {
+                newVenueFields.style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,258 @@
+/* ========== GLOBAL STYLES ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f4f7fb;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+  background: #0047AB;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 10%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar .logo {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.navbar nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 25px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.navbar nav a:hover {
+  color: #FFD700;
+}
+
+/* ========== HERO SECTION ========== */
+.hero {
+  text-align: center;
+  background: linear-gradient(135deg, #0047AB, #007bff);
+  color: white;
+  padding: 100px 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.hero h1 {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+  max-width: 600px;
+  margin: 0 auto;
+  color: #e8e8e8;
+}
+
+/* ========== BOOKING FORM SECTION ========== */
+.booking-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+.booking-container {
+  background: #fff;
+  padding: 40px 45px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  max-width: 500px;
+  width: 100%;
+}
+
+.booking-container h2 {
+  text-align: center;
+  color: #0047AB;
+  font-size: 26px;
+  margin-bottom: 30px;
+}
+
+/* Form Elements */
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #0047AB;
+  box-shadow: 0 0 5px rgba(0,71,171,0.3);
+}
+
+/* Submit Button */
+.btn {
+  width: 100%;
+  background: #0047AB;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #003580;
+  transform: scale(1.02);
+}
+
+/* ========== CONTACT SECTION ========== */
+#contact {
+  background: #f9fbff;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+#contact h2 {
+  color: #0047AB;
+  margin-bottom: 25px;
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.contact-form input,
+.contact-form textarea {
+  margin-bottom: 18px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+}
+
+.contact-form textarea {
+  height: 120px;
+}
+
+.contact-form button {
+  background: #0047AB;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.contact-form button:hover {
+  background: #003580;
+}
+
+/* ========== SUCCESS PAGE ========== */
+.success-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  background: #f4f8ff;
+}
+
+.success-box {
+  background: white;
+  padding: 40px 50px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.success-box h1 {
+  color: #0047AB;
+  margin-bottom: 15px;
+}
+
+.success-box p {
+  font-size: 17px;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.success-box a {
+  background: #0047AB;
+  color: white;
+  text-decoration: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+
+.success-box a:hover {
+  background: #003580;
+}
+
+/* ========== FOOTER ========== */
+footer {
+  text-align: center;
+  background: #0047AB;
+  color: white;
+  padding: 20px;
+  margin-top: 60px;
+  font-size: 15px;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .navbar nav a {
+    margin: 10px;
+    display: inline-block;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .booking-container {
+    padding: 30px 25px;
+  }
+}
